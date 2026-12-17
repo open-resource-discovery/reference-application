@@ -27,7 +27,7 @@
   },
   "author": "SAP SE",
   "overrides": {
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "@open-resource-discovery/explorer": {
       "hono": "^4.13.16",
       "undici": "^8.12.3"
