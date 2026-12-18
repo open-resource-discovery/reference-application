@@ -21,6 +21,7 @@ There is an example [./docs/http/ORD_Document_API.http](./docs/http/ORD_Document
 ### ORD Provider: How to describe your application/service via ORD
 
 An exemplary ORD Provider implementation (ORD Endpoint API) that implements the pull transport of ORD Documents can be found at [./src/api/open-resource-discovery/v1](./src/api/open-resource-discovery/v1/).
+The application publishes ORD 1.18 documents and validates both perspectives against the published ORD 1.18.0 JSON Schema in its integration tests.
 
 ## API Access
 
@@ -83,8 +84,6 @@ Each tenant can have `fieldExtensions` defined in their tenant configuration.
 
 The tenants and their configuration be found in [src/data/user/tenants.ts](/src/data/user/tenants.ts).
 
-
-
 ## How to run app locally
 
 ### Prerequisites
@@ -105,15 +104,12 @@ Set `PUBLIC_URL` when consumers such as the ORD crawler must fetch all resource 
 PUBLIC_URL=http://127.0.0.1:8080 npm run dev
 ```
 
-## Cloud Foundry deployment
+## Dependency Updates
 
-Cloud Foundry deployment is managed manually.
-The existing application is named `ord-reference-app` in org `CORE_CF`, space `open-discovery`, at `https://api.cf.sap.hana.ondemand.com`.
-Move the application from the deprecated `cflinuxfs4` stack to `cflinuxfs5` during the next deployment.
-Before deploying, verify that the selected Node.js buildpack supports the `26.x` runtime required by `package.json`.
-The upstream [Node.js buildpack v1.9.7](https://github.com/cloudfoundry/nodejs-buildpack/releases/tag/v1.9.7) packages Node.js 22 and 24, so this release cannot stage the application.
-A newer or platform-provided buildpack with Node.js 26 support is required.
-Use `cf buildpacks` after logging in to inspect the buildpacks available on the target platform.
+Dependabot checks npm and GitHub Actions weekly on Monday.
+Minor and patch updates produce one group per ecosystem, with at most two open version-update PRs per ecosystem.
+Major updates remain separate for review.
+Ordinary npm updates have a three-day cooldown; security updates are grouped separately and are not subject to that cooldown.
 
 ## ORD Implementation / Aspects
 
@@ -126,7 +122,6 @@ Use `cf buildpacks` after logging in to inspect the buildpacks available on the 
 | Protected metadata, accessible via SAP aligned Access Strategy               | 🟥     |
 
 If you miss some features or use case, please get in contact.
-
 
 ## License
 
